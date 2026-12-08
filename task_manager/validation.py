@@ -6,10 +6,16 @@ def validate_task_title(title):
     return True
 
 
+
 def validate_task_description(description):
     if not isinstance(description, str) or len(description.strip()) == 0:
         raise ValueError("Task description cannot be empty.")
+
+    if len(description) > 500:
+        raise ValueError("Task description cannot exceed 500 characters.")
+
     return True
+
 
 
 def validate_due_date(due_date):
@@ -17,7 +23,7 @@ def validate_due_date(due_date):
         raise ValueError("Due date cannot be empty.")
 
     try:
-        datetime.strptime(due_date, "%Y-%m-%d")
+        datetime.strptime(due_date.strip(), "%Y-%m-%d")
     except ValueError:
         raise ValueError("Use the date format YYYY-MM-DD.")
 
